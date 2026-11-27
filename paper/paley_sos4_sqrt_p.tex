@@ -59,9 +59,9 @@
 \vspace{-1.2em}
 
 \begin{abstract}
-We give a self-contained proof that the degree-$4$ Sum-of-Squares relaxation of the clique number of the Paley graph $G_p$ satisfies, for \emph{every} prime $p \equiv 1 \pmod 4$,
+We give a complete proof that the degree-$4$ Sum-of-Squares relaxation of the clique number of the Paley graph $G_p$ satisfies, for \emph{every} prime $p \equiv 1 \pmod 4$,
 \[
-\frac{\sqrt{p}}{200} \;\le\; \SOS_4^+(G_p) \;\le\; \SOS_4(G_p) \;\le\; \sqrt{p},
+\frac{\sqrt{p}}{25} \;\le\; \SOS_4^+(G_p) \;\le\; \SOS_4(G_p) \;\le\; \sqrt{p},
 \]
 where $\SOS_4^+$ additionally enforces entrywise nonnegativity of the pseudo-moment matrix. This closes the degree-$4$ exponent gap left by the $\Omega(p^{1/3})$ bound of Kunisky and Yu (CCC 2023) and refutes the empirical conjecture $\SOS_4(G_p) = O(p^{1/2-\varepsilon})$ extrapolated from small primes ($p \le 250$).
 
@@ -70,7 +70,7 @@ As a standalone result, we settle Remark~4.21 (Eq.~(128)) of Kunisky and Yu with
 \sqrt{\binom{p-2}{2}} \;\le\; \|T^{4,4,1}\|_{\op} \;\le\; p \quad (\forall\,\text{prime } p \equiv 1 \pmod 4), \qquad
 \limsup_{\substack{p \to \infty \\ p \equiv 1 \pmod 4}} \frac{\|T^{4,4,1}\|_{\op}}{p} = 1.
 \]
-The upper bound $\|T^{4,4,1}\|_{\op} \le p$ is proved by elementary finite projective geometry, embedding unordered pairs of $\PP^1(\F_p)$ as split binary quadratic forms with distinct roots in $\PG(2,p)$ and restricting the polarity matrix $P$ ($P^2 = pI + J$) to the harmonic-conjugate graph. For $\SOS_4^+(G_p)$, we augment the Feige--Krauthgamer pseudo-moments on $4$-cliques with a single elliptic-curve trace term $\Lambda_4(K) = \sum_{w \in \F_p} \prod_{x \in K} \chi(w-x)$, bound the three weighted cross-edge operators via $\GL_2(\F_p)$ character formulas and Katz--Deligne hypergeometric sheaf bounds, and certify strict positive definiteness directly via a fixed $3 \times 3$ rational positive definite matrix.
+The upper bound $\|T^{4,4,1}\|_{\op} \le p$ is proved by elementary finite projective geometry, embedding unordered pairs of $\PP^1(\F_p)$ as split binary quadratic forms with distinct roots in $\PG(2,p)$ and restricting the polarity matrix $P$ ($P^2 = pI + J$) to the harmonic-conjugate graph. For $\SOS_4^+(G_p)$, we augment the Feige--Krauthgamer pseudo-moments on $4$-cliques with a single elliptic-curve trace term $\Lambda_4(K) = \sum_{w \in \F_p} \prod_{x \in K} \chi(w-x)$, bound the three weighted cross-edge operators via $\GL_2(\F_p)$ character formulas and Katz--Deligne hypergeometric sheaf bounds, and certify positive definiteness of the clique-indexed moment matrix $M_{\mathrm{clq}}$ uniformly for all primes $p \equiv 1 \pmod 4$ via a single global Gram decomposition on $\R \oplus \R^{\F_p} \oplus \R^E$ governed by two $3 \times 3$ positive definite matrices ($C(\rho)$ and $Q - \delta A - s D_I$) together with an edge-residual bound, requiring no constant-subspace splitting or large-$p$ threshold.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -103,7 +103,7 @@ For every prime $p \equiv 1 \pmod 4$,
 \begin{theorem}[Tight Degree-$4$ $\SOS_4^+$ Bounds for Paley Graphs]\label{thm:sos4}
 For every prime $p \equiv 1 \pmod 4$,
 \[
-\frac{\sqrt{p}}{200} \;\le\; \SOS_4^+(G_p) \;\le\; \SOS_4(G_p) \;\le\; \sqrt{p}.
+\frac{\sqrt{p}}{25} \;\le\; \SOS_4^+(G_p) \;\le\; \SOS_4(G_p) \;\le\; \sqrt{p}.
 \]
 \end{theorem}
 
@@ -194,7 +194,7 @@ Let $G = \GL_2(\F_p)$ and $T = \{\diag(t_1, t_2)\} \le G$, identifying $(\PP^1(\
 \[
 f\bigl(\diag(s_1, s_2)\, g\, \diag(t_1, t_2)\bigr) = \theta(s_1)\theta(t_1) f(g), \qquad (T_f \phi)(h) := \frac{1}{|T|} \sum_{g \in G} f(h^{-1}g)\phi(g),
 \]
-defines a $G$-equivariant endomorphism $T_f$ on $W_\theta$. Writing $h^{-1}g = \bigl(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\bigr)$, four points are distinct iff $A, B, C, D \neq 0$ and $AD - BC \neq 0$, with $r = BC/(AD)$ and $\det(h^{-1}g) = AD(1-r)$.
+defines a $G$-equivariant endomorphism $T_f$ on $W_\theta$. Writing $h^{-1}g = \bigl(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\bigr)$, the four points are distinct iff $A, B, C, D \neq 0$ and $AD - BC \neq 0$, with $r = BC/(AD)$ and $\det(h^{-1}g) = AD(1-r)$.
 
 Let $U_{\mathrm{diag}}\phi(a, b) := \chi([a,b])\phi(a,b)$ (using fixed lifts) and $J_{\mathrm{swap}}\phi(a,b) := \phi(b,a)$. By Lemma~\ref{lem:cross-ratio} (evaluating at $h = I$ where $[e_1, u'] = C$, $[e_1, v'] = D$, $[e_2, u'] = -A$, $[e_2, v'] = -B$), the three weighted cross-edge operators on $(\PP^1(\F_p))^{(2)}$ (zero unless all four points are distinct) unitarily become $T_f$ on $W_\theta$ with $f(g) = \theta(A) H(r)$:
 
@@ -232,7 +232,7 @@ We treat the multiplicity-one summands, then $\1 \oplus \St^{\oplus 2} \subset W
 
 \smallskip
 \textbf{Step 1: Multiplicity-one summands (Katz--GOS--Deligne correlation bound).}
-On any nontrivial multiplicity-one summand $\pi \subset W_\theta$, $T_f$ acts by the scalar $\lambda_\pi(f) = \lambda(f; \pi^\vee)$, where $\lambda(f; \pi) :=$ $|T|^{-1} \sum_{g \in G} f(g)\tr\pi(g)$ and $\pi \mapsto \pi^\vee$ permutes the multiplicity-one summands. Parameterize the support of $f$ by $(D, B, s, k) \in (\F_p^\times)^3 \times (\F_p \setminus \{0,1\})$ via $A = sD$, $k = 1 - r$, $C = D^2 s(1-k)/B$. Then $\det(g) = D^2 sk$, $\tr(g) = D(s+1)$, no $g$ is scalar, and summing over $(D, B)$ cancels $|T| = (p-1)^2$ by central character matching $\omega_\pi = \theta$. Setting $D = 1$, the eigenvalues $x, y$ of $g$ satisfy $x + y = s + 1$ and $xy = sk$, i.e., $y = k\frac{x-1}{x-k}$ and $s = xy/k$:
+On any nontrivial multiplicity-one summand $\pi \subset W_\theta$, $T_f$ acts by the scalar $\lambda_\pi(f) = \lambda(f; \pi^\vee)$, where $\lambda(f; \pi) := |T|^{-1}\allowbreak \sum_{g \in G} f(g)\tr\pi(g)$ and $\pi \mapsto \pi^\vee$ permutes the multiplicity-one summands. Parameterize the support of $f$ by $(D, B, s, k) \in (\F_p^\times)^3 \times (\F_p \setminus \{0,1\})$ via $A = sD$, $k = 1 - r$, $C = D^2 s(1-k)/B$. Then $\det(g) = D^2 sk$, $\tr(g) = D(s+1)$, no $g$ is scalar, and summing over $(D, B)$ cancels $|T| = (p-1)^2$ by central character matching $\omega_\pi = \theta$. Setting $D = 1$, the eigenvalues $x, y$ of $g$ satisfy $x + y = s + 1$ and $xy = sk$, i.e., $y = k\frac{x-1}{x-k}$ and $s = xy/k$:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=4pt]
 \item \emph{Split case} ($\pi = P(\alpha, \beta)$ or $\St_\mu$ with $\alpha = \beta = \mu$, where $\mu = \chi$ in $W_1$ or $\eta^{\pm 1}$ in $W_\chi$): Since $\mu \circ \det$ has $T$-multiplicity~$0$ in $W_\theta$, $\sum_g f(g)\mu(\det g) = 0$, so $\St_\mu$ and $\Ind_B^G(\mu, \mu)$ have the same trace sum. Distinct rational eigenvalues $\{x, y\}$ appear twice in the sum over $x \in \F_p \setminus \{0,1,k\}$ while a non-scalar repeated eigenvalue $x = y$ appears once, matching $\tr\Ind_B^G(\alpha, \beta)(g)$. Setting $U := \alpha\theta$ and $V := \beta\theta$ (both \emph{nontrivial} in every multiplicity-one split summand), substituting $s = xy/k$ and $y = k(x-1)/(x-k)$ gives
 \begin{equation}\label{eq:split-char}
@@ -289,53 +289,58 @@ Since $G M$ is anti-diagonal and $\lambda_{\min}(G) = 1 - p^{-1/2}$, using $|T_p
 
 \section{Affine Mask Expansion and Residual Norm Budget}
 
-Let $N \in \R^{\F_p \times E}$ be the vertex-edge incidence matrix ($N_{a, e} = \1_{a \in e}$) and $F \in \R^{\F_p \times E}$ be the $2$-star matrix ($F_{w, \{a,b\}} = S_{wa} S_{wb}$). Choosing one arbitrary orientation $(a, b)$ per edge $e = \{a, b\} \in E$ gives an isometric embedding $\iota : \C^E \hookrightarrow \C^{(\PP^1(\F_p))^{(2)}}$ on whose image $U_{\mathrm{diag}}$ acts as the identity (as $\chi(a-b) = 1$). Let $A_3, A_4, D \in \R^{E \times E}_{\mathrm{sym}}$ be the triangle-overlap, disjoint $4$-clique, and $\Lambda_4$-weighted disjoint $4$-clique matrices:
+Let $N \in \R^{\F_p \times E}$ be the vertex-edge incidence matrix ($N_{a, e} = \1_{a \in e}$) and $F \in \R^{\F_p \times E}$ be the $2$-star matrix ($F_{w, \{a,b\}} = S_{wa} S_{wb}$). Choosing one arbitrary orientation $(a, b)$ per edge $e = \{a, b\} \in E$ and using standard affine lifts $(x, 1)$ gives an isometric embedding $\iota : \C^E \hookrightarrow \C^{(\PP^1(\F_p))^{(2)}}$ on whose image $U_{\mathrm{diag}}$ acts as the identity (as $\chi(a-b) = 1$). Let $\cC_j$ denote the set of $j$-cliques of $G_p$, and let $A_3, A_4, D \in \R^{E \times E}_{\mathrm{sym}}$ be the triangle-overlap, disjoint $4$-clique, and $\Lambda_4$-weighted disjoint $4$-clique matrices:
 \[
 (A_3)_{e_1, e_2} := \1_{|e_1 \cap e_2|=1,\, e_1 \cup e_2 \in \cC_3}, \qquad
 (A_4)_{e_1, e_2} := \1_{e_1 \cup e_2 \in \cC_4}, \qquad
-D_{e_1, e_2} := \1_{e_1 \cup e_2 \in \cC_4}\,\Lambda_4(e_1 \cup e_2).
+D_{e_1, e_2} := \begin{cases} \Lambda_4(e_1 \cup e_2) & \text{if } e_1 \cup e_2 \in \cC_4, \\ 0 & \text{otherwise.} \end{cases}
 \]
 
-\begin{proposition}[Explicit Decomposition of $A_3, A_4, D$]\label{prop:mask}
-For every prime $p \equiv 1 \pmod 4$, on the subspace $\1_E^\perp \subset \C^E$,
+\begin{proposition}[Global Decomposition of $A_3, A_4, D$]\label{prop:mask}
+For every prime $p \equiv 1 \pmod 4$, on all of $\C^E$,
 \[
 A_3 = \frac{1}{2} N^\top N - I_E + H_3, \qquad
-A_4 = \frac{1}{16}\bigl(N^\top S N + N^\top F + F^\top N\bigr) + H_4, \qquad
-D = \frac{1}{16} F^\top F + H_D,
+A_4 = \frac{1}{16}\bigl(J_E + N^\top S N + N^\top F + F^\top N\bigr) + H_4, \qquad
+D = \frac{1}{16} F^\top F + \rho J_E + H_D^0,
 \]
-where $\|H_3\|_{\op} \le \sqrt{p}$, $\|H_4\|_{\op} \le \frac{23}{16} p < 2p$, and $\|H_D\|_{\op} \le \frac{5}{2} p^{3/2} + \frac{45}{16} p \le 4p^{3/2}$.
+where $\rho := \frac{(p-1)T_p}{16 p(p+1)}$ satisfies $|\rho| \le \frac{p-1}{8(p+1)} < \frac{1}{8}$, and
+\[
+\|H_3\|_{\op} \le \sqrt{p}, \qquad
+\|H_4\|_{\op} \le \frac{11}{8} p < 2p, \qquad
+\|H_D^0\|_{\op} \le \frac{5}{2} p^{3/2} + \frac{9}{4} p \le 4p^{3/2}.
+\]
 \end{proposition}
 
 \begin{proof}
-For $A_3$, on pairs with $|e_1 \cap e_2| = 1$ (say $e_1 = \{a,b\}, e_2 = \{a,v\}$), the triangle indicator is $\frac{1}{2}(1 + S_{bv})$. The $\frac{1}{2}$ part sums to $\frac{1}{2}(N^\top N - 2 I_E)$, while $H_3 = \frac{1}{2} W^* (\bigoplus_{a \in \F_p} S|_{N(a) \times N(a)}) W$ for $W : f \mapsto ((f(\{a,b\}))_{b \in N(a)})_a$ ($W^* W = 2 I_E$), giving $\|H_3\|_{\op} \le \frac{1}{2}\|W\|^2 \|S\|_{\op} = \sqrt{p}$.
+For $A_3$, on pairs with $|e_1 \cap e_2| = 1$ (say $e_1 = \{a,b\}, e_2 = \{a,v\}$), the triangle indicator is $\frac{1}{2}(1 + S_{bv})$. The $\frac{1}{2}$ part sums to $\frac{1}{2}(N^\top N - 2 I_E)$, while $H_3 = \frac{1}{2} W^* (\bigoplus_{a \in \F_p} S|_{N(a) \times N(a)}) W$ for $W : f \mapsto ((f(\{a,b\}))_{b \in N(a)})_a$ ($W^* W = 2 I_E$, with zero diagonal inside each neighborhood block), giving $\|H_3\|_{\op} \le \frac{1}{2}\|W\|_{\op}^2 \|S\|_{\op} = \sqrt{p}$ globally on $\C^E$ without regularity.
 
-For $A_4$ and $D$, expand $\1_{e_1 \cup e_2 \in \cC_4} = \frac{1}{16}\1_{e_1 \cap e_2 = \emptyset} \prod_{x \in e_1}\prod_{y \in e_2}(1 + S_{xy})$ into $16$ cross-edge monomials in $6$ isomorphism classes. Each edge $e_1 \in E$ overlaps exactly $1 + (p - 3) = p - 2$ edges $e_2 \in E$. By Schur's $\ell^1/\ell^\infty$ row-sum test:
+For $A_4$ and $D$, expand $\1_{e_1 \cup e_2 \in \cC_4} = \frac{1}{16}\1_{e_1 \cap e_2 = \emptyset} \prod_{x \in e_1}\prod_{y \in e_2}(1 + S_{xy})$ into $16$ cross-edge monomials in $6$ isomorphism classes. Each edge $e_1 \in E$ overlaps itself and $2(\frac{p-1}{2}-1) = p - 3$ incident edges, for $p - 2$ overlaps total. By Schur's $\ell^1/\ell^\infty$ row- and column-sum test:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=4pt]
-\item Deleting overlaps from any $\pm 1$ bare term costs $\le p - 2 < p$ per term.
-\item On overlaps, $\Lambda_4 = \sum_w S_{wa}S_{wb}S_{wu}S_{wv}$ equals $p - 2$ when $e_1 = e_2$, and $\sum_{w \neq a} S_{wb}S_{wv} = -1 - S_{ab}S_{av} = -2$ when $e_1 \cap e_2 = \{a\}$ (using $S^2 = pI - J$). Hence deleting overlaps from any $\Lambda_4$-weighted term costs $\le (p - 2) + 2(p - 3) < 3p$ per term (and $\le 4p$ for the $2$-star factorization below).
-\item For the last three weighted classes, write $\Lambda_4 = L^\sharp - 1$, compress the projective operators of Proposition~\ref{prop:weighted} via $\iota^* K \iota$ (applying $J_{\mathrm{swap}}$ on rows and/or columns before compression, e.g., $\iota^* K_{\mathrm{match}} J_{\mathrm{swap}} \iota$ for the opposite matching), and subtract the bare disjoint term (norm $\le 2p$). For $K_{K_{2,2}}$, undoing $U_{\mathrm{diag}}$ maps the rank-$1$ projective constant mode to $\lambda_{\1}(U_{\mathrm{diag}} u_{\mathrm{proj}})(U_{\mathrm{diag}} u_{\mathrm{proj}})^*$, whose compression $\iota^*(\cdot)\iota = \frac{\lambda_{\1}}{p(p+1)} J_E$ annihilates $\1_E^\perp$.
+\item Deleting overlaps from any bare term (whose entries lie in $\{0, \pm 1\}$) costs $\le p - 2 < p$ per term.
+\item On overlaps of $e_1 = \{a,b\}$ and $e_2 = \{u,v\}$, the extended quartic sum $\Lambda_4(a,b,u,v) := \sum_w S_{wa}S_{wb}S_{wu}S_{wv}$ equals $p - 2$ when $e_1 = e_2$, and $\sum_{w \neq a} S_{wb}S_{wv} = -1 - S_{ab}S_{av} = -2$ when $e_1 \cap e_2 = \{a\}$ (using $S^2 = pI - J$). Hence deleting overlaps from any $\Lambda_4$-weighted term costs $\le (p - 2) + 2(p - 3) < 3p$ per term (and $< 2p$ for the $2$-star factorization below).
+\item For the last three weighted classes, write $\Lambda_4 = L^\sharp - 1$, compress the projective operators of Proposition~\ref{prop:weighted} via $\iota^* K \iota$ (applying $J_{\mathrm{swap}}$ on rows and/or columns before compression, e.g., $\iota^* K_{\mathrm{match}} J_{\mathrm{swap}} \iota$ for the opposite matching), and subtract the bare disjoint term (norm $\le 2p$, or $\le p$ for $K_{2,2}$ since the bare disjoint $K_{2,2}$ block is $T_E := T^{4,4,1}|_{E \times E}$). For $K_{K_{2,2}}$, since $U_{\mathrm{diag}}\iota = \iota$ (as $\chi(a-b) = 1$ on edges in either orientation) and $\iota^* u_{\mathrm{proj}} = (p(p+1))^{-1/2}\1_E$, compressing the rank-$1$ constant mode yields $\iota^*(\lambda_{\1} u_{\mathrm{proj}} u_{\mathrm{proj}}^*)\iota = \frac{(p-1)T_p}{p(p+1)} J_E = 16\rho J_E$, which we extract explicitly on all of $\C^E$ (with $|\rho| \le \frac{p-1}{8(p+1)} < \frac{1}{8}$ by~\eqref{eq:Tp-val}).
 \end{itemize}
-Let $D_{\mathrm{diff}}$ denote diagonal multiplication by $S_{xy}$ on $\C^{\F_p^2}$ and $K_{\mathrm{bare}}^{\mathrm{aff}}$ denote the affine restriction of $K_{\mathrm{bare}}$ zero-extended across repeated pairs $\{(x,x)\}$ in $\F_p^2$.
+Let $D_{\mathrm{diff}}$ denote diagonal multiplication by $S_{xy}$ on $\C^{\F_p^2}$, $K_{\mathrm{bare}}^{\mathrm{aff}}$ denote the affine restriction of $K_{\mathrm{bare}}$ zero-extended across repeated pairs $\{(x,x)\}$ in $\F_p^2$, and $T_E := T^{4,4,1}|_{E \times E}$.
 
 \begin{center}
 \footnotesize
 \begin{tabular}{@{}l@{\;\;}r@{\;\;\;}l@{\;\;\;}l@{}}
 \toprule
-Class & \# & Bare ($16 A_4$ on $\1_E^\perp$) & Weighted ($16 D$ on $\1_E^\perp$) \\
+Class & \# & Bare ($16 A_4$ on $\C^E$) & Weighted ($16 D$ on $\C^E$) \\
 \midrule
-Empty & 1 & $J_E = 0$, overlap $\le p$ & $F^\top F$, overlap $\le 3p$ \\
+Empty & 1 & $J_E$, overlap $\le p$ & $F^\top F$, overlap $\le 3p$ \\
 $1$-edge & 4 & Sums to $N^\top S N$, overlaps $\le 4p$ & Seq.\ $S$ ($v{\to}w$, $S_{wu}$, $u{\to}a$, $S_{aw}$, $w{\to}b$): $\le p^{3/2} + 3p$ ea. \\
-$2$-star & 4 & Sums to $N^\top F + F^\top N$, overlaps $\le 4p$ & $(I_a \otimes S_b) D_{\mathrm{diff}} K_{\mathrm{bare}}^{\mathrm{aff}}$: $\le 2p^{3/2} + 4p$ ea. \\
+$2$-star & 4 & Sums to $N^\top F + F^\top N$, overlaps $\le 4p$ & $(I_a \otimes S_b) D_{\mathrm{diff}} K_{\mathrm{bare}}^{\mathrm{aff}}$: $\le 2p^{3/2} + 2p$ ea. \\
 Matching & 2 & $S \otimes S$: $\le p + p$ ea. & Prop.~\ref{prop:weighted} ($K_{\mathrm{match}}$) $-$ bare: $\le 4p^{3/2} + 2p$ ea. \\
 $3$-edge & 4 & $\sum_u S_{bu} S_{au} \sum_v S_{av} f(u,v)$: $\le p + p$ ea. & Prop.~\ref{prop:weighted} ($K_{3e}$) $-$ bare: $\le 4p^{3/2} + 2p$ ea. \\
-$K_{2,2}$ & 1 & Thm.~\ref{thm:T441} ($K_{\mathrm{bare}}$): $\le 2p$ & Prop.~\ref{prop:weighted} ($K_{K_{2,2}}$ on $\1_E^\perp$) $-$ bare: $\le 4p^{3/2} + 2p$ \\
+$K_{2,2}$ & 1 & Thm.~\ref{thm:T441} ($T_E$): $\le p$ & $16\rho J_E + R_{22}$ ($\|R_{22}\|_{\op} \le 4p^{3/2} + p$ via Prop.~\ref{prop:weighted}, $T_E$) \\
 \bottomrule
 \end{tabular}
 \end{center}
 \noindent
-(For the weighted $2$-star $S_{au} S_{av} \Lambda_4$, the extended operator $M_{\mathrm{star}}((a,b),(u,v)) := \sum_w S_{bw} S_{aw} K_{\mathrm{bare}}((a,w),(u,v))$ has norm at most $\sqrt{p}\cdot 1 \cdot 2p = 2p^{3/2}$ by Theorem~\ref{thm:T441}; it matches $S_{au}S_{av}\Lambda_4$ on disjoint edges, vanishes on $a \in \{u,v\}$, and on $b \in \{u,v\}$ has at most $2(p-2)$ entries of magnitude $\le 2$, giving overlap cost $\le 4p$.)
+(For the weighted $2$-star $S_{au} S_{av} \Lambda_4$, the extended operator $M_{\mathrm{star}}$ with entries $M_{\mathrm{star}}((a,b),(u,v)) := \sum_w S_{bw} S_{aw} \allowbreak K_{\mathrm{bare}}^{\mathrm{aff}}((a,w),(u,v))$ has norm at most $\sqrt{p}\cdot 1 \cdot 2p = 2p^{3/2}$ by Theorem~\ref{thm:T441}. Since $u \neq v$ on edges, every remaining equality among $a, w, u, v$ annihilates $S_{aw} S_{au} S_{av} S_{wu} S_{wv}$, so $M_{\mathrm{star}}$ equals $S_{au} S_{av} \Lambda_4$ on all pairs of oriented edges; it vanishes when $a \in \{u,v\}$, and on the remaining overlaps ($b \in \{u,v\}$, $a \notin \{u,v\}$) every entry has magnitude~$2$, with exact row count $(p-3)/2$ (absolute row sum $p-3$) and column count at most $p-3$ (absolute column sum at most $2(p-3)$), giving overlap norm at most $\sqrt{2}(p-3) < 2p$ by Schur's test; the opposite-center stars follow by endpoint swaps and transposition.)
 
-Summing the bounds and dividing by~$16$ gives $\|H_4\|_{\op} \le \frac{23}{16} p < 2p$ and $\|H_D\|_{\op} \le \frac{5}{2} p^{3/2} + \frac{45}{16} p \le 4p^{3/2}$ for every prime $p \ge 5$ (since $\frac{45}{16\sqrt{5}} < 1.26 < 1.5$).
+Summing the bounds and dividing by~$16$ gives $\|H_4\|_{\op} \le \frac{22}{16} p = \frac{11}{8} p < 2p$ and $\|H_D^0\|_{\op} \le \frac{40}{16} p^{3/2} + \frac{36}{16} p = \frac{5}{2} p^{3/2} + \frac{9}{4} p \le 4p^{3/2}$ for every prime $p \ge 5$ (since $\frac{9}{4\sqrt{5}} < 1.01 < \frac{3}{2}$).
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:sos4}}
@@ -345,94 +350,72 @@ Summing the bounds and dividing by~$16$ gives $\|H_4\|_{\op} \le \frac{23}{16} p
 Averaging any feasible degree-$4$ moment matrix over $\AGL_1^+(\F_p)$ preserves feasibility and objective $k = p \alpha_1$, with $M_{VV} = \alpha_1 I_p + \frac{\alpha_2}{2}(J_p - I_p + S)$. Positivity of the $\1_p$-direction of $M_{VV} - \alpha_1^2 J_p \succeq 0$ gives $k + \frac{p(p-1)}{2}\alpha_2 \ge k^2$, while evaluating $M_{VV} \succeq 0$ on a $(-\sqrt{p})$-eigenvector of $S$ in $\1_p^\perp$ gives $\alpha_2 \le \frac{2\alpha_1}{\sqrt{p}+1}$. Substituting yields $k^2 - k \le k(\sqrt{p} - 1)$, hence $k \le \sqrt{p}$.
 
 \smallskip
-\textbf{Lower bound for $p < 40000$.}
-When $p < 40000$, the trivial singleton-clique distribution ($y_\emptyset = 1$, $y_v = 1/p$, $y_U = 0$ for $|U| \ge 2$) certifies $\SOS_4^+(G_p) \ge 1 > \sqrt{p}/200$.
-
-\smallskip
-\textbf{Explicit construction for $p \ge 40000$.}
-Fix $(C_2, C_3, C_4, C_5) := (\frac{5}{2}, 16, 300, 1500)$, $\delta := \frac{1}{200}$, $s := \frac{\delta}{\sqrt{p}} \le \frac{1}{40000}$, and $k := ps = \frac{\sqrt{p}}{200} \ge 1$. Define the $\AGL_1^+(\F_p)$-invariant pseudo-moments on cliques $U \in \cK(G_p)$ ($|U| \le 4$) by
+\textbf{Explicit construction for every prime $p \equiv 1 \pmod 4$.}
+On $V := \F_p$, set $\delta := \frac{1}{25}$, $s := \frac{\delta}{\sqrt{p}} = \frac{1}{25\sqrt{p}}$, $k := ps = \frac{\sqrt{p}}{25}$, and $(C_2, C_3, C_4, C_5) := (\frac{5}{2}, 16, 300, 1500)$. Since $p \ge 5$ and $\sqrt{5} > \frac{11}{5}$ ($125 > 121$), we have $s < \frac{1}{55} < \frac{1}{50} = \frac{\delta}{2}$. Define the $\AGL_1^+(\F_p)$-invariant pseudo-moments on cliques $U \in \cK(G_p)$ ($|U| \le 4$) by
 \begin{equation}\label{eq:moments}
 y_\emptyset = 1, \quad y_v = s, \quad y_e = \frac{5}{2} s^2, \quad y_T = 16 s^3, \quad y_K = s^4\bigl(300 + 1500\, s\, \Lambda_4(K)\bigr),
 \end{equation}
-and $y_U = 0$ for non-cliques. By Hasse's bound on the smooth compactification of $y^2 = \prod_{x \in K}(w - x)$ (which has two rational points at infinity), $|\Lambda_4(K) + 1| \le 2\sqrt{p}$, so $|\Lambda_4(K)| \le 2\sqrt{p} + 1$. For all $p \ge 40000$,
-\begin{equation}\label{eq:yK-pos}
-y_K \ge s^4\bigl(300 - 1500\,\delta\,(2 + p^{-1/2})\bigr) \ge s^4\bigl(300 - 15.0375\bigr) > 280\, s^4 > 0,
-\end{equation}
-so every entry of the clique-indexed moment matrix $M_{\mathrm{clq}}$ on $\{\emptyset\} \cup \F_p \cup E$ is nonnegative. Extending $M_{\mathrm{clq}}$ by zeros on non-edges yields a feasible $\SOS_4^+(G_p)$ matrix of value $k = \sqrt{p}/200$ once $M_{\mathrm{clq}} \succ 0$.
-
-By vertex- and edge-transitivity, $M_{\mathrm{clq}}$ splits orthogonally into the $3$-dimensional constant subspace $\cC := \operatorname{span}\{e_\emptyset, \1_V, \1_E\}$ and the non-constant subspace $V^\circ \oplus E^\circ := \1_V^\perp \oplus \1_E^\perp$.
+and $y_U = 0$ for non-cliques. By Hasse's bound on the smooth compactification of $y^2 = \prod_{x \in K}(w - x)$ (which has two rational points at infinity), $|\Lambda_4(K) + 1| \le 2\sqrt{p}$, so $|\Lambda_4(K)| \le 2\sqrt{p} + 1$. Thus for every $4$-clique $K$ and every prime $p \ge 5$,
+\[
+y_K \ge s^4\bigl(300 - 1500\,\delta\,(2 + p^{-1/2})\bigr) > s^4\Bigl(300 - 60\cdot \frac{5}{2}\Bigr) = 150\, s^4 > 0,
+\]
+so every entry of the clique-indexed moment matrix $M_{\mathrm{clq}}$ on $\{\emptyset\} \cup V \cup E$ is nonnegative (and strictly positive whenever $A \cup B \in \cK(G_p)$). Extending $M_{\mathrm{clq}}$ by zeros on non-edges yields a feasible $\SOS_4^+(G_p)$ matrix of value $k = \sqrt{p}/25$ once $M_{\mathrm{clq}} \succ 0$.
 
 \smallskip
-\textbf{Non-constant block ($V^\circ \oplus E^\circ$).}
-Let $A_{12} \in \R^{\F_p \times E}$ be the vertex-edge triangle indicator ($(A_{12})_{v, \{a,b\}} = 1$ iff $v \notin \{a,b\}$ and $S_{va} = S_{vb} = 1$). Since $\frac{1}{4}(1 + S_{va})(1 + S_{vb})$ equals~$1$ on triangles, $\frac{1}{2}$ when $v \in \{a,b\}$ (as $S_{ab} = 1$), and~$0$ otherwise, we have the exact identity
+\textbf{Global Gram decomposition on $\R \oplus \R^V \oplus \R^E$.}
+Let $A_{12} \in \R^{V \times E}$ be the vertex-edge triangle indicator ($(A_{12})_{v, \{a,b\}} = 1$ iff $v \notin \{a,b\}$ and $S_{va} = S_{vb} = 1$). Since $\frac{1}{4}(1 + S_{va})(1 + S_{vb})$ equals~$1$ on triangles, $\frac{1}{2}$ when $v \in \{a,b\}$ (as $S_{ab} = 1$), and~$0$ otherwise, we have the exact global identity
 \begin{equation}\label{eq:A12}
 A_{12} = \frac{1}{4}\bigl(J_{V,E} + S N + F - 2 N\bigr).
 \end{equation}
-Moreover, $\1_V^\top N = 2\1_E^\top$ and $\1_V^\top F = -\1_E^\top$ (from $S^2 = pI - J$, $\sum_w S_{wa} S_{wb} = -1$ on edges), so $N(E^\circ) \subset V^\circ$ and $F(E^\circ) \subset V^\circ$.
-
-Take any $(v, e) \in V^\circ \oplus E^\circ$ and set $X := s^{1/2} v$, $Y := s^{3/2} N e$, $Z := s^{5/2} F e$ (all in $V^\circ$). Substituting $M_{VV} = s I + \frac{5}{4} s^2(J - I + S)$, $M_{VE} = \frac{5}{2} s^2 N + 16 s^3 A_{12}$, $M_{EE} = \frac{5}{2} s^2 I + 16 s^3 A_3 + 300 s^4 A_4 + 1500 s^5 D$, identity~\eqref{eq:A12}, and Proposition~\ref{prop:mask} gives the exact quadratic form
-\begin{equation}\label{eq:quad-form}
-\begin{aligned}
-\begin{pmatrix} v \\ e \end{pmatrix}^\top M_{\mathrm{clq}} \begin{pmatrix} v \\ e \end{pmatrix}
-&= \left\langle e,\; \Bigl(\frac{5}{2} s^2 I + H\Bigr) e \right\rangle \\
-&\quad + \left\langle \begin{pmatrix} X \\ Y \\ Z \end{pmatrix},\;
-\begin{pmatrix}
-I + \frac{5}{4} s(S - I) & \frac{5}{2} I + 4 s(S - 2I) & 4 I \\
-* & 8 I + \frac{75}{4} s S & \frac{75}{4} I \\
-* & * & \frac{375}{4} I
-\end{pmatrix}
-\begin{pmatrix} X \\ Y \\ Z \end{pmatrix} \right\rangle,
-\end{aligned}
+Define linear maps $U : \R \oplus \R^V \oplus \R^E \to \R^3$ and $B : \R \oplus \R^V \oplus \R^E \to (\R^V)^3$ by
+\[
+U(r, v, e) := \begin{pmatrix} r \\ s \1_V^\top v \\ s^2 \1_E^\top e \end{pmatrix}, \qquad
+B(r, v, e) := \begin{pmatrix} s^{1/2} v \\ s^{3/2} N e \\ s^{5/2} F e \end{pmatrix}.
+\]
+Substituting $M_{VV} = s I_V + \frac{5}{4} s^2(J_V - I_V + S)$, $M_{VE} = \frac{5}{2} s^2 N + 16 s^3 A_{12}$, $M_{EE} = \frac{5}{2} s^2 I_E + 16 s^3 A_3 + 300 s^4 A_4 + 1500 s^5 D$, identity~\eqref{eq:A12}, and Proposition~\ref{prop:mask} directly yields the exact global decomposition on all of $\R \oplus \R^V \oplus \R^E$ (without any constant-subspace splitting):
+\begin{equation}\label{eq:global-gram}
+M_{\mathrm{clq}} = U^\top C(\rho)\, U + B^\top \bigl(Q \otimes I_V + \Delta(s, S)\bigr) B + \diag(0, 0, R),
 \end{equation}
-where $H := 16 s^3(H_3 - I_E) + 300 s^4 H_4 + 1500 s^5 H_D$. By Proposition~\ref{prop:mask} ($\delta = 1/200$, $s \le 1/40000$),
+where $R := \frac{5}{2} s^2 I_E + H$ with $H := 16 s^3(H_3 - I_E) + 300 s^4 H_4 + 1500 s^5 H_D^0$,
 \[
-\frac{\|H\|_{\op}}{s^2} \le 16(\delta + s) + 300 \cdot 2\,\delta^2 + 1500 \cdot 4\,\delta^3 \le 0.09615 < 0.097 < \frac{5}{2},
+C(\rho) := \begin{pmatrix} 1 & 1 & \frac{5}{2} \\[2pt] 1 & \frac{5}{4} & 4 \\[2pt] \frac{5}{2} & 4 & \frac{75}{4} + 1500 s\rho \end{pmatrix}, \qquad
+Q := \begin{pmatrix} 1 & \frac{5}{2} & 4 \\[2pt] \frac{5}{2} & 8 & \frac{75}{4} \\[2pt] 4 & \frac{75}{4} & \frac{375}{4} \end{pmatrix},
 \]
-so the first term in~\eqref{eq:quad-form} is strictly positive whenever $e \neq 0$. For the second term, use $\|s S\|_{\op} = \delta = \frac{1}{200}$ and $2|\langle X, 4 s(S - 2I) Y \rangle| \le 4(\delta + 2s)(\|X\|^2 + \|Y\|^2)$:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=4pt]
-\item The $(1, 1)$ perturbation costs at most $\frac{5}{4}(\delta + s) + 4(\delta + 2s) = \frac{21}{4}\delta + \frac{37}{4}s < 0.027 < \frac{1}{20}$.
-\item The $(2, 2)$ perturbation costs at most $4(\delta + 2s) + \frac{75}{4}\delta = \frac{91}{4}\delta + 8s < 0.114 < \frac{1}{4}$.
-\end{itemize}
-Hence the $3 \times 3$ operator matrix in~\eqref{eq:quad-form} is bounded below by $M_{\mathrm{rat}} \otimes I_{V^\circ}$, where
+and $\Delta(s, S) := A \otimes (s S) - s(D_I \otimes I_V)$ with
 \[
-M_{\mathrm{rat}} := \begin{pmatrix} \frac{19}{20} & \frac{5}{2} & 4 \\[3pt] \frac{5}{2} & \frac{31}{4} & \frac{75}{4} \\[3pt] 4 & \frac{75}{4} & \frac{375}{4} \end{pmatrix}
+A := \begin{pmatrix} \frac{5}{4} & 4 & 0 \\[2pt] 4 & \frac{75}{4} & 0 \\[2pt] 0 & 0 & 0 \end{pmatrix}, \qquad
+D_I := \begin{pmatrix} \frac{5}{4} & 8 & 0 \\[2pt] 8 & 0 & 0 \\[2pt] 0 & 0 & 0 \end{pmatrix}.
 \]
-has exact positive leading principal minors $\frac{19}{20}$, $\frac{89}{80}$, and $\frac{341}{16}$. If $e \neq 0$, the edge term in~\eqref{eq:quad-form} is strictly positive while the $3 \times 3$ term is nonnegative; if $e = 0$ and $v \neq 0$, then $X \neq 0$ and $M_{\mathrm{rat}} \succ 0$ gives strict positivity. Thus $M_{\mathrm{clq}}|_{V^\circ \oplus E^\circ} \succ 0$.
 
-\smallskip
-\textbf{Constant block ($\cC$).}
-Put $m := (p - 1)/4$, $t := (p - 5)/4$, and $x := 1/k > 0$. For any fixed edge $e \in E$, its common neighborhood $C$ has $|C| = t$, and the number $j$ of $4$-cliques containing $e$ is the number of internal edges in $C$:
-\begin{equation}\label{eq:j-lb}
-\frac{j}{p^2} = \frac{t^2 - t + \1_C^\top S \1_C}{4 p^2} \ge \frac{t^2 - (1 + \sqrt{p})t}{4 p^2} = \frac{1}{64}\!\left(1 - \frac{5}{p}\right)\!\left(1 - \frac{9}{p} - \frac{4}{\sqrt{p}}\right) > 0.0153 > \frac{1}{68}
-\end{equation}
-for all $p \ge 40000$, using only $\|S\|_{\op} = \sqrt{p}$ (both factors are positive and increasing for $p \ge 40000$).
-
-In the orthonormal basis $\{e_\emptyset,\, p^{-1/2}\1_V,\, (pm)^{-1/2}\1_E\}$ of $\cC$, conjugating $M_{\mathrm{clq}}|_{\cC}$ by $\diag(1,\, (\sqrt{p}\,s)^{-1},\, (p s^2)^{-1})$ gives
-\[
-\widetilde{B}_0 = \begin{pmatrix}
-1 & 1 & \frac{5}{2}\sqrt{\frac{m}{p}} \\[4pt]
-1 & x + \frac{5}{4}\!\left(1 - \frac{1}{p}\right) & \sqrt{\frac{m}{p}}\!\left(5x + \frac{16 t}{p}\right) \\[6pt]
-\frac{5}{2}\sqrt{\frac{m}{p}} & \sqrt{\frac{m}{p}}\!\left(5x + \frac{16 t}{p}\right) & \frac{5}{2} x^2 + \frac{32 t}{p} x + \frac{1}{p^2 s^4}\sum_{e_2 \in E} (M_{EE}^{\mathrm{disj}})_{e_1, e_2}
-\end{pmatrix}.
-\]
-Taking the scalar Schur complement with respect to the $(1, 1)$ entry~$1$ yields a $2 \times 2$ symmetric matrix $\bigl(\begin{smallmatrix} a & b \\ b & d \end{smallmatrix}\bigr)$. Using $p \ge 40000$, $\frac{m}{p} < \frac{1}{4}$, $\frac{t}{p} = \frac{1}{4} - \frac{5}{4p}$, the entrywise bound~\eqref{eq:yK-pos} ($y_K \ge 280 s^4$), and~\eqref{eq:j-lb} ($j/p^2 \ge 1/68$):
+We verify that the three coefficient operators $C(\rho)$, $Q \otimes I_V + \Delta(s, S)$, and $R$ in~\eqref{eq:global-gram} are positive definite uniformly for every prime $p \ge 5$:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=4pt]
-\item $a = x + \frac{5}{4}(1 - \frac{1}{p}) - 1 \ge x + \frac{6}{25}$;
-\item $0 \le b = \sqrt{\frac{m}{p}}\bigl(5x + \frac{16 t}{p} - \frac{5}{2}\bigr) \le \frac{1}{2}\bigl(5x + \frac{3}{2}\bigr) = \frac{3}{4} + \frac{5}{2} x$;
-\item $d \ge \frac{5}{2} x^2 + \frac{32 t}{p} x + \frac{280 j}{p^2} - \frac{25 m}{4 p} \ge \frac{5}{2} x^2 + \frac{15}{2} x + \frac{5}{2}$ (as $\frac{280}{68} - \frac{25}{16} = \frac{695}{272} > \frac{5}{2}$ and $\frac{32 t}{p} \ge 7.999 > \frac{15}{2}$).
-\end{itemize}
-Consequently, for every $x > 0$ (uniformly in $k \ge 1$),
+\item \emph{Constant Gram matrix $C(\rho) \succ 0$.} The leading principal minors of $C(0)$ are $1$, $\frac{1}{4}$, and $\frac{7}{8}$. Since $|\rho| < \frac{1}{8}$ and $s < \frac{1}{55}$, the leading principal minors of $C(\rho)$ are $1$, $\frac{1}{4}$, and
 \[
-a d - b^2 \;\ge\; \left(x + \frac{6}{25}\right)\left(\frac{5}{2} + \frac{15}{2} x + \frac{5}{2} x^2\right) - \left(\frac{3}{4} + \frac{5}{2} x\right)^2 \;=\; \frac{5}{2} x^3 + \frac{37}{20} x^2 + \frac{11}{20} x + \frac{3}{80} \;>\; 0.
+\det C(\rho) = \frac{7}{8} + 375 s\rho > \frac{7}{8} - \frac{375}{8}\cdot\frac{1}{55} = \frac{1}{44} > 0.
 \]
-Thus $M_{\mathrm{clq}}|_{\cC} \succ 0$ as well, completing the proof of Theorem~\ref{thm:sos4} for all primes $p \equiv 1 \pmod 4$.
+\item \emph{Vertex Gram operator $Q \otimes I_V + \Delta(s, S) \succ 0$.} The top-left $2 \times 2$ block of $A$ has first diagonal entry $\frac{5}{4} > 0$ and determinant $\frac{5}{4}\cdot\frac{75}{4} - 16 = \frac{119}{16} > 0$, so $A \succeq 0$. Since $\|S\|_{\op} = \sqrt{p}$ implies $s S + \delta I_V \succeq 0$, taking the Kronecker product with $A \succeq 0$ gives $A \otimes (s S) \succeq -\delta(A \otimes I_V)$, whence
+\[
+Q \otimes I_V + \Delta(s, S) \;\succeq\; (Q - \delta A - s D_I) \otimes I_V.
+\]
+Taking the Schur complement of the $(3,3)$ pivot $\frac{375}{4} > 0$ in $Q - \delta A - s D_I$ (noting that the third row and column of $A$ and $D_I$ vanish) leaves the $2 \times 2$ matrix
+\[
+L := \begin{pmatrix} \frac{311}{375} - \frac{5}{4}(\delta + s) & \frac{17}{10} - 4\delta - 8s \\[4pt] \frac{17}{10} - 4\delta - 8s & \frac{17}{4} - \frac{75}{4}\delta \end{pmatrix}.
+\]
+At $\delta = \frac{1}{25}$ and $0 < s < \frac{1}{50}$, we have $L_{11} > \frac{311}{375} - \frac{3}{40} = \frac{2263}{3000} > \frac{3}{4}$, $L_{22} = \frac{7}{2}$, and $0 < \frac{69}{50} < L_{12} < \frac{77}{50} < \frac{8}{5}$, whence $\det L > \frac{3}{4}\cdot\frac{7}{2} - (\frac{8}{5})^2 = \frac{13}{200} > 0$. Thus $Q - \delta A - s D_I \succ 0$.
+\item \emph{Edge residual $R \succ 0$.} By Proposition~\ref{prop:mask}, with $\delta = \frac{1}{25}$ and $s < \frac{\delta}{2}$,
+\[
+\frac{\|H\|_{\op}}{s^2} \le 16(\delta + s) + 300 \cdot 2\,\delta^2 + 1500 \cdot 4\,\delta^3 < 24\delta + 600\delta^2 + 6000\delta^3 = \frac{288}{125} < \frac{5}{2},
+\]
+so $R = \frac{5}{2} s^2 I_E + H \succ 0$.
+\end{itemize}
+Finally, for any $z = (r, v, e) \in \R \oplus \R^V \oplus \R^E$, all three terms in $z^\top M_{\mathrm{clq}} z$ are nonnegative. If $z^\top M_{\mathrm{clq}} z = 0$, then $R \succ 0$ forces $e = 0$; $Q \otimes I_V + \Delta(s, S) \succ 0$ forces $B z = 0$, whose first block $s^{1/2} v = 0$ forces $v = 0$; and $C(\rho) \succ 0$ forces $U z = 0$, whose first coordinate forces $r = 0$. Hence $M_{\mathrm{clq}} \succ 0$, completing the proof of Theorem~\ref{thm:sos4} for every prime $p \equiv 1 \pmod 4$.
 \end{proof}
 
 \section{Concluding Remarks: Verification, Finite-\texorpdfstring{$p$}{p} Illusion, and Outlook}
 
 \begin{enumerate}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
 \item \textbf{Independent Verification and Finite-$p$ Crossover.}
-The identities and finite-prime evaluations---including~\eqref{eq:polarity}, \eqref{eq:harm-sq}, the full incidence-space action of $K_{\mathrm{unord}}$, the literal projective quartic completion $L^\sharp$ and conference-matrix identities in Proposition~\ref{prop:weighted}, the full projected matrix identity~\eqref{eq:quad-form}, the rational Sylvester minors, zero-trust clique-indexed $\SOS_4^+(G_p)$ matrices at $p \in \{17,\allowbreak 29,\allowbreak 37,\allowbreak 53,\allowbreak 61\}$, and large-prime evaluations at $p \in \{401,\allowbreak 1009,\allowbreak 2017,\allowbreak 3001,\allowbreak 4001,\allowbreak 6029,\allowbreak 8009\}$---are independently verified by the accompanying script \texttt{verify\_proof.py}. Across those seven large primes, the explicit family~\eqref{eq:moments} is strictly positive definite with $y_K \ge 0$ at its exact entrywise-nonnegativity endpoint $\delta_{\max}^{\mathrm{NN}} = \sqrt{p}/(5|\min_K \Lambda_4(K)|) \in [0.102, 0.125]$ (where a minimizing $4$-clique moment vanishes), and strictly positive definite with strictly positive clique moments at fixed $\delta = 0.08$. By contrast, solving the full orbit-reduced $\SOS_4(G_p)$ SDP on $p \le 401$ gives $\SOS_4(G_{401}) \approx 10.571$ (with a local fit $\approx 1.134\, p^{0.372}$ on $p \ge 229$); as a rough illustration, $0.11\,p^{1/2}$ only intersects $1.134\,p^{0.372}$ near $p \approx 8.2 \times 10^7$, explaining how small-prime numerical fits could appear sub-$\sqrt{p}$ even though $\SOS_4^+(G_p) = \Theta(\sqrt{p})$.
+The identities and finite-prime evaluations---including~\eqref{eq:polarity}, \eqref{eq:harm-sq}, the full incidence-space action of $K_{\mathrm{unord}}$, the literal projective quartic completion $L^\sharp$, conference-matrix identities, and signed rank-$1$ compression in Proposition~\ref{prop:weighted} and Proposition~\ref{prop:mask}, the global Gram identity~\eqref{eq:global-gram} and exact rational certificate for $\delta = \frac{1}{25}$, zero-trust clique-indexed $\SOS_4^+(G_p)$ matrices at $p \in \{5,\allowbreak 13,\allowbreak 17,\allowbreak 29,\allowbreak 37,\allowbreak 53,\allowbreak 61\}$, and large-prime evaluations at $p \in \{401,\allowbreak 1009,\allowbreak 2017,\allowbreak 3001,\allowbreak 4001,\allowbreak 6029,\allowbreak 8009\}$---are independently verified by the accompanying script \texttt{verify\_proof.py}. Across those seven large primes, numerical checks confirm that $M_{\mathrm{clq}}$ in family~\eqref{eq:moments} is positive definite with $y_K \ge 0$ at its exact entrywise-nonnegativity endpoint $\delta_{\max}^{\mathrm{NN}} = \sqrt{p}/(5|\min_K \Lambda_4(K)|) \in [0.102, 0.125]$ (where a minimizing $4$-clique moment vanishes), and positive definite with strictly positive clique moments at fixed $\delta = 0.08$. By contrast, solving the full orbit-reduced $\SOS_4(G_p)$ SDP on $p \le 401$ gives $\SOS_4(G_{401}) \approx 10.571$ (with a local fit $\approx 1.134\, p^{0.372}$ on $p \ge 229$); as a rough illustration, $0.11\,p^{1/2}$ only intersects $1.134\,p^{0.372}$ near $p \approx 8.2 \times 10^7$, explaining how small-prime numerical fits could appear sub-$\sqrt{p}$ even though $\SOS_4^+(G_p) = \Theta(\sqrt{p})$.
 \item \textbf{Extensions.}
 The same one-external-vertex kernel $\Lambda_4^{(d)}(K) = \sum_{w \in \F_p} \prod_{x \in K} \psi(w-x)$ ($\psi = \sum_{j=1}^{d-1} \chi_d^j$) supplies the matching $F^\top F$ term for generalized $d$-th power residue Paley graphs $G_{p,d}$ ($2d \mid p - 1$), while at degree~$6$ the ordered-triple space $(\PP^1(\F_p))^{(3)}$ is a $\PGL_2(\F_p)$-torsor where multiplicities equal dimensions, leaving whether $\SOS_6(G_p)$ breaks $\sqrt{p}$ as a natural open problem.
 \end{enumerate}
