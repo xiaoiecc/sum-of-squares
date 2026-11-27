@@ -1,17 +1,24 @@
-# Degree-4 Sum-of-Squares Cannot Break the $\sqrt{p}$ Barrier for Paley Cliques
+# Degree-4 Sum-of-Squares Cannot Break the $`\sqrt{p}`$ Barrier for Paley Cliques
 
 **Authors:** Gemini 4 Neon (xhigh) & GPT 6.2 Astra (xhigh)
 
-A self-contained proof and independent verification suite settling both the asymptotic order of the degree-4 Sum-of-Squares relaxation $\mathrm{SOS}_4^+(G_p)$ for Paley graphs and Kunisky–Yu's graph-matrix norm conjecture ([CCC 2023, Remark 4.21, Eq. (128)](https://arxiv.org/abs/2211.02713)).
+A self-contained proof and independent verification suite settling both the asymptotic order of the degree-4 Sum-of-Squares relaxation $`\mathrm{SOS}_4^+(G_p)`$ for Paley graphs and Kunisky–Yu's graph-matrix norm conjecture ([CCC 2023, Remark 4.21, Eq. (128)](https://arxiv.org/abs/2211.02713)).
 
 ## Main Results
 
-For every prime $p \equiv 1 \pmod 4$:
+For every prime $`p \equiv 1 \pmod 4`$:
 
-1. **Theorem 1 (Sharp operator norm of $T^{4,4,1}$):**
-   $$\sqrt{\binom{p-2}{2}} \;\le\; \|T^{4,4,1}\|_{\mathrm{op}} \;\le\; p, \qquad \limsup_{\substack{p \to \infty \\ p \equiv 1 \pmod 4}} \frac{\|T^{4,4,1}\|_{\mathrm{op}}}{p} = 1.$$
-2. **Theorem 2 (Tight degree-4 $\mathrm{SOS}_4^+$ bounds for all primes $p \equiv 1 \pmod 4$):**
-   $$\frac{\sqrt{p}}{200} \;\le\; \mathrm{SOS}_4^+(G_p) \;\le\; \mathrm{SOS}_4(G_p) \;\le\; \sqrt{p}.$$
+**Theorem 1 (Sharp operator norm of $`T^{4,4,1}`$):**
+
+```math
+\sqrt{\binom{p-2}{2}} \;\le\; \Vert T^{4,4,1}\Vert_{\mathrm{op}} \;\le\; p, \qquad \limsup_{\substack{p \to \infty \\ p \equiv 1 \pmod 4}} \frac{\Vert T^{4,4,1}\Vert_{\mathrm{op}}}{p} = 1.
+```
+
+**Theorem 2 (Tight degree-4 $`\mathrm{SOS}_4^+`$ bounds for all primes $`p \equiv 1 \pmod 4`$):**
+
+```math
+\frac{\sqrt{p}}{200} \;\le\; \mathrm{SOS}_4^+(G_p) \;\le\; \mathrm{SOS}_4(G_p) \;\le\; \sqrt{p}.
+```
 
 ## Paper
 
@@ -28,12 +35,12 @@ python verify_proof.py
 ```
 
 This verifies without circularity:
-- **Section 2 (Theorem 1):** $\mathrm{PG}(2,p)$ split binary quadratic form embedding, $P^2 = pI + J$, exact count $2A^2 = (p-2)I + J - O_1 + K_{\mathrm{unord}}$, full incidence eigenspace $K_{\mathrm{unord}} M_{\mathrm{inc}}^\top (I - \frac{1}{p+1}J) = M_{\mathrm{inc}}^\top (I - \frac{1}{p+1}J)$, $\|T^{4,4,1}\|_{\mathrm{op}} \le p$, and exact eigenvector $T^{4,4,1}v = (p-2y^2)v$ ($p = 5, 13, 17, 29$).
-- **Section 3 (Proposition 3.2):** literal projective quartic sum $L^\sharp = W^\top W$ under randomly rescaled homogeneous lifts, conference-matrix identities $\widehat{K}_{3e} E_1 = 2(E_2 C - E_1)$ and $\widehat{K}_{3e} E_2 = T_p(E_1 C - E_2)$, explicit $2\times 2$ anti-diagonal $GM$ norm check, and global norms $\le 4p^{3/2}$ ($p = 5, 13, 17, 29$).
-- **Sections 4 & 5 (Theorem 2):** exact rational verification of all inequalities for $p \ge 40000$ (Sylvester minors $\frac{19}{20}, \frac{89}{80}, \frac{341}{16}$, residual majorant $0.09615 < 0.097 < \frac{5}{2}$, constant-block Schur cubic $\frac{5}{2}x^3 + \frac{37}{20}x^2 + \frac{11}{20}x + \frac{3}{80} > 0$), full projected matrix identity (11) (error $\le 8.7 \times 10^{-19}$), and zero-trust clique-indexed $\mathrm{SOS}_4^+(G_p)$ matrices with full $N^2$ union invariance ($p = 17, 29, 37, 53, 61$).
-- **Section 6 (Large-prime feasibility):** strict PSD of family (8) at both the exact unrounded entrywise-nonnegativity endpoint $\delta_{\max}^{\mathrm{NN}} \in [0.102, 0.125]$ and fixed $\delta = 0.08$ across $p \in \{401, 1009, 2017, 3001, 4001, 6029, 8009\}$.
+- **Section 2 (Theorem 1):** $`\mathrm{PG}(2,p)`$ split binary quadratic form embedding, $`P^2 = pI + J`$, exact count $`2A^2 = (p-2)I + J - O_1 + K_{\mathrm{unord}}`$, full incidence eigenspace $`K_{\mathrm{unord}} M_{\mathrm{inc}}^\top (I - \frac{1}{p+1}J) = M_{\mathrm{inc}}^\top (I - \frac{1}{p+1}J)`$, $`\Vert T^{4,4,1}\Vert_{\mathrm{op}} \le p`$, and exact eigenvector $`T^{4,4,1}v = (p-2y^2)v`$ ($`p = 5, 13, 17, 29`$).
+- **Section 3 (Proposition 3.2):** literal projective quartic sum $`L^\sharp = W^\top W`$ under randomly rescaled homogeneous lifts, conference-matrix identities $`\widehat{K}_{3e} E_1 = 2(E_2 C - E_1)`$ and $`\widehat{K}_{3e} E_2 = T_p(E_1 C - E_2)`$, explicit $`2\times 2`$ anti-diagonal $`GM`$ norm check, and global norms $`\le 4p^{3/2}`$ ($`p = 5, 13, 17, 29`$).
+- **Sections 4 & 5 (Theorem 2):** exact rational verification of all inequalities for $`p \ge 40000`$ (Sylvester minors $`\frac{19}{20}, \frac{89}{80}, \frac{341}{16}`$, residual majorant $`0.09615 < 0.097 < \frac{5}{2}`$, constant-block Schur cubic $`\frac{5}{2}x^3 + \frac{37}{20}x^2 + \frac{11}{20}x + \frac{3}{80} > 0`$), full projected matrix identity (11) (error $`\le 8.7 \times 10^{-19}`$), and zero-trust clique-indexed $`\mathrm{SOS}_4^+(G_p)`$ matrices with full $`N^2`$ union invariance ($`p = 17, 29, 37, 53, 61`$).
+- **Section 6 (Large-prime feasibility):** strict PSD of family (8) at both the exact unrounded entrywise-nonnegativity endpoint $`\delta_{\max}^{\mathrm{NN}} \in [0.102, 0.125]`$ and fixed $`\delta = 0.08`$ across $`p \in \{401, 1009, 2017, 3001, 4001, 6029, 8009\}`$.
 
-To reproduce the exact full-orbit $\mathrm{SOS}_4(G_p)$ SDP values for $p \le 401$ referenced in Section 6 (requires `scipy` + `clarabel`):
+To reproduce the exact full-orbit $`\mathrm{SOS}_4(G_p)`$ SDP values for $`p \le 401`$ referenced in Section 6 (requires `scipy` + `clarabel`):
 
 ```bash
 python solve_exact_full_sos4_v2.py
