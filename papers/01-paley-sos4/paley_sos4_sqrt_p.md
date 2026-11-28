@@ -21,7 +21,7 @@ For a graph $G = (V, E)$, the degree-$4$ Sum-of-Squares relaxation of $\omega(G)
 \right\},
 ```
 
- where $\mathcal{K}(G)$ is the set of cliques of $G$, and $\mathrm{SOS}_4^+(G)$ additionally requires $y_U \ge 0$ for all $U$. While $\mathrm{SOS}_2(G_p) = \vartheta(\overline{G_p}) = \sqrt{p}$, the best prior lower bound at degree $4$ was the Feige–Krauthgamer bound $\mathrm{SOS}_4(G_p) = \Omega(p^{1/3})$ of Kunisky and Yu \[KY23\], who conjectured from numerical experiments ($p \le 250$) that $\mathrm{SOS}_4(G_p)$ might beat $\sqrt{p}$ and posed bounding the bare $K_{2,2}$ matrix 
+ where $\mathcal{K}(G)$ is the set of cliques of $G$, and $\mathrm{SOS}_4^+(G)$ additionally requires $y_U \ge 0$ for all $U$. While $\mathrm{SOS}_2(G_p) = \vartheta(\overline{G_p}) = \sqrt{p}$, the best prior lower bound at degree $4$ was the bound $\mathrm{SOS}_4(G_p) = \Omega(p^{1/3})$ proved with Feige–Krauthgamer pseudomoments \[FK03\] by Kunisky and Yu \[KY23, Theorem 1.2\], who conjectured from numerical experiments ($p \le 250$) that $\mathrm{SOS}_4(G_p)$ might beat $\sqrt{p}$ and posed bounding the bare $K_{2,2}$ matrix 
 
 ```math
 T^{4,4,1}_{\{a,b\},\{u,v\}} := \mathbf{1}_{\{a,b\} \cap \{u,v\} = \emptyset}\, S_{au} S_{av} S_{bu} S_{bv} \qquad \left(\{a,b\}, \{u,v\} \in \binom{\mathbb{F}_p}{2}\right)
@@ -66,7 +66,9 @@ y_U=s^4(c+ds\Lambda_4(U)),\qquad
  \Lambda_4(U)=\sum_{x\in\mathbb F_p}\prod_{i\in U}\chi(x-i).
 ```
 
- The same value is used for every partition of $U$ into row and column sets. Thus all moment identities hold entrywise. It suffices to work on $\{\varnothing\}\cup V\cup E$ and to extend by zero on nonedge indices. The elliptic curve defined by the squarefree monic quartic has two rational points at infinity, so Hasse gives $|\Lambda_4(U)+1|\le2\sqrt p$.
+ The term $d s^5\Lambda_4(U)$ is the planted-clique correction of Hopkins, Kothari and Potechin \[HKP15, Definition 5.1\], with their signs $r_x(i)=\chi(x-i)$ and density $\omega/p=s$. Raghavendra and Schramm independently give a corrected degree-four witness \[RS16, Definitions 2.8–2.9\]. Kunisky and Yu \[KY23, footnote 6 and §7\] discuss evaluating random-graph witnesses on the Paley graph and show why some random-graph norm estimates fail there. Below we choose the moment coefficients and prove positive semidefiniteness using deterministic Paley kernel bounds.
+
+The same value is used for every partition of $U$ into row and column sets. Thus all moment identities hold entrywise. It suffices to work on $\{\varnothing\}\cup V\cup E$ and to extend by zero on nonedge indices. The elliptic curve defined by the squarefree monic quartic has two rational points at infinity, so Hasse’s bound \[Sil09, Chap. V, Thm. 1.1\] gives $|\Lambda_4(U)+1|\le2\sqrt p$.
 
 ## A joint bound for the edge quadratic form
 
@@ -491,7 +493,7 @@ For a regular cuspidal character $\Psi$ of $\mathbb F_{p^2}^\times$, $\Psi|_{\ma
 #### Boundary monodromy.
 
 The hypergeometric parameters have a short convolution proof. Factor $x-k=x(1-k/x)$ in the Euler sum, and set $a(x)=(U\bar V)(x)V(1-x)$ and $b(y)=\bar V(1-y)$. Up to $V(-1)$ the sum is $\sum_{xy=k} a(x)b(y)$. The corresponding rank-one sheaves are the type-$(1,1)$ hypergeometric sheaves with parameters $(U\bar V;U)$ and $(1;\bar V)$, up to geometrically constant twists. Indeed the type-$(1,1)$ sheaf with parameters $(A;B)$ is $\mathcal L_{A(x)}\otimes
-\mathcal L_{(B/A)(1-x)}$ up to such a twist, as follows immediately from its one-variable Gauss sum. Katz’s defining multiplicative compactly supported convolution concatenates the lists, giving $\mathcal J_{U,V}$ the upper list $(U\bar V,1)$ and lower list $(U,\bar V)$. They are disjoint since $U,V\ne1$. On $\mathcal U$ the Euler fibers have only $H_c^1$: the four punctures $0,1,k,\infty$ have nontrivial characters $U,V,\bar V,\bar U$. Thus the convolution describes the required rank-two sheaf there. Katz’s local monodromy theorem for these sheaves (*Exponential Sums and Differential Equations*, Theorems 8.4.2, 8.4.11) gives a tame pseudoreflection at $1$ of determinant $(U\bar V)/(U\bar V)=1$. Thus it is unipotent. At $\infty$ the two local characters are those of the Kummer sheaves $\mathcal L_{U(k)}$ and $\mathcal L_{\bar V(k)}$, with a single Jordan block for each distinct character. Stating these as Kummer sheaves in the coordinate $k$ fixes the inversion convention at infinity. These conventions can also be read off from the two charts of the Euler sum: at finite $x$ the $k$-factor is $\bar V(-k)$, and at $x=kz$ it is $U(k)$.
+\mathcal L_{(B/A)(1-x)}$ up to such a twist, as follows immediately from its one-variable Gauss sum. Katz’s defining multiplicative compactly supported convolution concatenates the lists, giving $\mathcal J_{U,V}$ the upper list $(U\bar V,1)$ and lower list $(U,\bar V)$. They are disjoint since $U,V\ne1$. On $\mathcal U$ the Euler fibers have only $H_c^1$: the four punctures $0,1,k,\infty$ have nontrivial characters $U,V,\bar V,\bar U$. Thus the convolution describes the required rank-two sheaf there. Katz’s local monodromy theorem for these sheaves \[Kat90, Theorems 8.4.2 and 8.4.11\] gives a tame pseudoreflection at $1$ of determinant $(U\bar V)/(U\bar V)=1$. Thus it is unipotent. At $\infty$ the two local characters are those of the Kummer sheaves $\mathcal L_{U(k)}$ and $\mathcal L_{\bar V(k)}$, with a single Jordan block for each distinct character. Stating these as Kummer sheaves in the coordinate $k$ fixes the inversion convention at infinity. These conventions can also be read off from the two charts of the Euler sum: at finite $x$ the $k$-factor is $\bar V(-k)$, and at $x=kz$ it is $U(k)$.
 
 The Legendre sheaf has a single unipotent block of size two at each of $0,1$. At $\infty$ its twist by $\mathcal L_{\chi(1-k)}$ has a single unipotent block of size two, since $x=kz$ identifies $\mathcal E(k)$ with $\mathcal L_{\chi(k)}\otimes\mathcal E(1/k)$ and $\chi(k(1-k))$ is geometrically unramified there. At $1$, on the other hand, the twist by $\chi(1-k)$ makes all local eigenvalues of $\mathcal G$ equal to $-1$ for a tame generator. It follows that $\mathcal G$ and its dual have no geometric global invariants. The same argument applies to the four-edge kernel, which has the extra twist $\chi(k)$ and is unramified in this extra factor at $1$. In particular the quadratic Steinberg constituent needs no exception to the vanishing argument.
 
@@ -500,7 +502,7 @@ At infinity, the second parenthesis in (12) has Kummer characters $\theta VU=1$ 
 #### The trace bound.
 
 The sheaf $\mathcal G$ is tame at all three punctures. Grothendieck–Ogg–Shafarevich and the preceding vanishing give $\dim H_c^1(\mathcal U_{\overline{\mathbb F}_p},\mathcal G)=4$, with the other two compactly supported cohomology groups zero. The exact sequence for extending over $\infty$, $0\to j_!\mathcal G\to j_*\mathcal G\to
-i_{\infty,*}\mathcal G^{I_\infty}\to0$ on $\mathcal U\cup\{\infty\}$, injects the $b$-dimensional invariant space into $H_c^1$ equivariantly for Frobenius. Indeed $j_*\mathcal G$ has no nonzero compactly supported section on this nonproper curve. The invariant space has weights at most two by Deligne’s boundary weight bound (*Weil II*, 1.8.1), and the quotient has weights at most three by the compactly supported weight bound. Hence the trace sum is bounded by $(4-b)p^{3/2}+bp$. Taking $b=0$ suffices for the centered four-edge kernel on multiplicity-one summands.
+i_{\infty,*}\mathcal G^{I_\infty}\to0$ on $\mathcal U\cup\{\infty\}$, injects the $b$-dimensional invariant space into $H_c^1$ equivariantly for Frobenius. Indeed $j_*\mathcal G$ has no nonzero compactly supported section on this nonproper curve. The invariant space has weights at most two by Deligne’s boundary weight bound \[Del80, 1.8.1\], and the quotient has weights at most three by the compactly supported weight bound \[Del80, 3.3.1\]. Hence the trace sum is bounded by $(4-b)p^{3/2}+bp$. Taking $b=0$ suffices for the centered four-edge kernel on multiplicity-one summands.
 
 The exceptional multiplicity spaces are covered by the elementary block formulas in the proof of Proposition A.2. The matching eigenvalues there have absolute value at most $2(p-1)$ for $p\ge5$. For the path the exceptional norm is at most $(\sqrt p+1)\max(2,|T_p|)\le2p^{3/2}+2p\le3p^{3/2}+p$. This proves (11) on the full spaces. With the unordered symmetric compression factors $1,2,1/2$ for matchings, paths and the four-edge term, respectively, the sum of their centered weighted contributions has norm at most 
 
@@ -724,7 +726,7 @@ For every interval $I\subseteq[-1,1]$,
 \tag{21}
 ```
 
- We calculate the part of the projective spectrum complementary to the difference-character family. Besides the character table of $\mathrm{GL}_2(\mathbb F_p)$ already used in Proposition A.2, the input is Deligne’s Kloosterman sheaf: $\mathrm{Kl}_j$ has rank $j$, weight $j-1$, unipotent inertia at zero, and a single break $1/j$ at infinity (Deligne, SGA $4\frac12$, *Sommes trigonométriques*, Th. 7.8; see also Katz, *Gauss sums, Kloosterman sums, and monodromy groups*, Th. 4.1.1).
+ We calculate the part of the projective spectrum complementary to the difference-character family. Besides the character table of $\mathrm{GL}_2(\mathbb F_p)$ already used in Proposition A.2, the input is Deligne’s Kloosterman sheaf: $\mathrm{Kl}_j$ has rank $j$, weight $j-1$, unipotent inertia at zero, and a single break $1/j$ at infinity \[SGA, Thm. 7.8\]. See also Katz \[Kat88, Thm. 4.1.1\].
 
 #### The cuspidal eigenvalues.
 
@@ -759,7 +761,7 @@ As $\eta$ runs through the $p+1$ characters of $U$, the $\Theta_\eta$ run throug
        \operatorname{Kl}_{j,\mathbb F_{p^2}}(a).
 ```
 
- Here the unnormalized sum on the right runs over $j$ nonzero elements with product $a$. Up to the global sign $(-1)^{j-1}$, it is the trace of $\mathrm{Frob}_a^2$ on $\mathrm{Kl}_j$, hence the difference of the traces on $\operatorname{Sym}^2\mathrm{Kl}_j$ and $\bigwedge^2\mathrm{Kl}_j$. Twist both by the Kummer sheaf of $\chi$. Their inertia at zero is quadratic times unipotent, killing $H_c^2$; also $H_c^0=0$. At infinity their breaks are at most $1/j$, since both are summands of the tensor square. Their ranks sum to $j^2$, so their total Swan conductor is at most $j$. Grothendieck–Ogg–Shafarevich on $\mathbb G_m$ gives a total $\dim H_c^1\le j$. Both sheaves have weight $2(j-1)$, so Weil II bounds the displayed moment by $j/\sqrt p$. The Erdős–Turán inequality truncated at $\lfloor p^{1/4}\rfloor$ gives circle discrepancy $O(p^{-1/4})$.
+ Here the unnormalized sum on the right runs over $j$ nonzero elements with product $a$. Up to the global sign $(-1)^{j-1}$, it is the trace of $\mathrm{Frob}_a^2$ on $\mathrm{Kl}_j$, hence the difference of the traces on $\operatorname{Sym}^2\mathrm{Kl}_j$ and $\bigwedge^2\mathrm{Kl}_j$. Twist both by the Kummer sheaf of $\chi$. Their inertia at zero is quadratic times unipotent, killing $H_c^2$; also $H_c^0=0$. At infinity their breaks are at most $1/j$, since both are summands of the tensor square. Their ranks sum to $j^2$, so their total Swan conductor is at most $j$. Grothendieck–Ogg–Shafarevich on $\mathbb G_m$ gives a total $\dim H_c^1\le j$. Both sheaves have weight $2(j-1)$, so Weil II bounds the displayed moment by $j/\sqrt p$. The Erdős–Turán inequality \[KN74, Chap. 2, Thm. 2.5\] truncated at $\lfloor p^{1/4}\rfloor$ gives circle discrepancy $O(p^{-1/4})$.
 
 Each regular unordered cuspidal parameter receives four $\eta$ values (two square roots and the inverse-pair symmetry); the excluded $\eta=1,\omega$ have total mass $O(p^{-1})$. Pushing forward by $\theta\mapsto\cos(2\theta)$ gives the arcsine discrepancy for all $(p-1)^2/4$ cuspidal dimensions. The $(p+1)(p-5)/4$ vectors in the preceding split family are orthogonal to the cuspidals: each initial vector is fixed by translations, whereas a cuspidal has no such fixed vector (average its character $p-1,-1,\ldots,-1$ on the unipotent subgroup). Their group translates retain that orthogonality. These two families leave only $2p+1$ projective dimensions. Interlacing across the $p$ deleted pairs proves (21).
 
@@ -776,6 +778,18 @@ The orbit-reduced SDP gives $\mathrm{SOS}_4(G_{401})\approx10.571$. The square-r
 \[Del80\] P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS **52** (1980), 137–252.
 
 \[EPS81\] R. J. Evans, J. R. Pulham, and J. Sheehan, *On the number of complete subgraphs contained in certain graphs*, J. Combin. Theory Ser. B **30** (1981), 364–371.
+
+\[FK03\] U. Feige and R. Krauthgamer, *The probable value of the Lovász–Schrijver relaxations for maximum independent set*, SIAM J. Comput. 32 (2003), 345–370. [doi:10.1137/S009753970240118X](https://doi.org/10.1137/S009753970240118X).
+
+\[HKP15\] S. B. Hopkins, P. K. Kothari and A. Potechin, *SoS and planted clique: Tight analysis of MPW moments at all degrees and an optimal lower bound at degree four*, 2015. [arXiv:1507.05230](https://arxiv.org/abs/1507.05230).
+
+\[RS16\] P. Raghavendra and T. Schramm, *Tight lower bounds for planted clique in the degree-4 SOS program*, revised 2016. [arXiv:1507.05136v3](https://arxiv.org/abs/1507.05136v3).
+
+\[Sil09\] J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Springer, 2009.
+
+\[SGA\] P. Deligne, *Sommes trigonométriques*, in SGA $4\frac12$, Lecture Notes in Mathematics 569, Springer, 1977, 168–232.
+
+\[KN74\] L. Kuipers and H. Niederreiter, *Uniform Distribution of Sequences*, Wiley, 1974.
 
 \[Kat88\] N. M. Katz, *Gauss Sums, Kloosterman Sums, and Monodromy Groups*, Princeton Univ. Press, 1988.
 

@@ -80,7 +80,7 @@ For a graph $G = (V, E)$, the degree-$4$ Sum-of-Squares relaxation of $\omega(G)
 \end{aligned}
 \right\},
 \]
-where $\cK(G)$ is the set of cliques of $G$, and $\SOS_4^+(G)$ additionally requires $y_U \ge 0$ for all $U$. While $\SOS_2(G_p) = \vartheta(\overline{G_p}) = \sqrt{p}$, the best prior lower bound at degree~$4$ was the Feige--Krauthgamer bound $\SOS_4(G_p) = \Omega(p^{1/3})$ of Kunisky and Yu~\cite{KY23}, who conjectured from numerical experiments ($p \le 250$) that $\SOS_4(G_p)$ might beat $\sqrt{p}$ and posed bounding the bare $K_{2,2}$ matrix
+where $\cK(G)$ is the set of cliques of $G$, and $\SOS_4^+(G)$ additionally requires $y_U \ge 0$ for all $U$. While $\SOS_2(G_p) = \vartheta(\overline{G_p}) = \sqrt{p}$, the best prior lower bound at degree~$4$ was the bound $\SOS_4(G_p) = \Omega(p^{1/3})$ proved with Feige--Krauthgamer pseudomoments~\cite{FK03} by Kunisky and Yu~\cite[Theorem~1.2]{KY23}, who conjectured from numerical experiments ($p \le 250$) that $\SOS_4(G_p)$ might beat $\sqrt{p}$ and posed bounding the bare $K_{2,2}$ matrix
 \[
 T^{4,4,1}_{\{a,b\},\{u,v\}} := \1_{\{a,b\} \cap \{u,v\} = \emptyset}\, S_{au} S_{av} S_{bu} S_{bv} \qquad \left(\{a,b\}, \{u,v\} \in \binom{\F_p}{2}\right)
 \]
@@ -136,11 +136,20 @@ where $s=\delta/\sqrt p$. To each four-clique $U$ assign
  y_U=s^4(c+ds\Lambda_4(U)),\qquad
  \Lambda_4(U)=\sum_{x\in\mathbb F_p}\prod_{i\in U}\chi(x-i).
 \]
+The term $d s^5\Lambda_4(U)$ is the planted-clique correction of
+Hopkins, Kothari and Potechin~\cite[Definition~5.1]{HKP15}, with their signs
+$r_x(i)=\chi(x-i)$ and density $\omega/p=s$. Raghavendra and Schramm
+independently give a corrected degree-four witness~\cite[Definitions~2.8--2.9]{RS16}.
+Kunisky and Yu~\cite[footnote~6 and \S7]{KY23} discuss evaluating random-graph
+witnesses on the Paley graph and show why some random-graph norm estimates fail there.
+Below we choose the moment coefficients and prove positive semidefiniteness
+using deterministic Paley kernel bounds.
+
 The same value is used for every partition of $U$ into row and column sets.
 Thus all moment identities hold entrywise. It suffices to work on
 $\{\varnothing\}\cup V\cup E$ and to extend by zero on nonedge indices.
 The elliptic curve defined by the squarefree monic quartic has two rational
-points at infinity, so Hasse gives $|\Lambda_4(U)+1|\le2\sqrt p$.
+points at infinity, so Hasse's bound~\cite[Chap.~V, Thm.~1.1]{Sil09} gives $|\Lambda_4(U)+1|\le2\sqrt p$.
 \subsection{A joint bound for the edge quadratic form}
 
 Write the four moment coefficients as $a s^2,b s^3,c s^4,d s^5$,
@@ -621,8 +630,7 @@ Euler fibers have only $H_c^1$: the four punctures
 $0,1,k,\infty$ have nontrivial characters $U,V,\bar V,\bar U$.
 Thus the convolution describes the required rank-two sheaf there.
 Katz's local monodromy theorem for these sheaves
-(\emph{Exponential Sums and Differential Equations}, Theorems~8.4.2,
-8.4.11) gives a tame pseudoreflection at $1$ of determinant
+\cite[Theorems~8.4.2 and~8.4.11]{Kat90} gives a tame pseudoreflection at $1$ of determinant
 $(U\bar V)/(U\bar V)=1$. Thus it is unipotent.
 At $\infty$ the two local characters are those of the Kummer sheaves
 $\mathcal L_{U(k)}$ and $\mathcal L_{\bar V(k)}$, with a single Jordan
@@ -665,8 +673,8 @@ $\mathcal U\cup\{\infty\}$, injects the $b$-dimensional invariant space
 into $H_c^1$ equivariantly for Frobenius. Indeed $j_*\mathcal G$ has no
 nonzero compactly supported section on this nonproper curve.
 The invariant space has weights at most two by Deligne's boundary weight
-bound (\emph{Weil II}, 1.8.1), and the quotient has weights at most
-three by the compactly supported weight bound. Hence the trace sum is
+bound~\cite[1.8.1]{Del80}, and the quotient has weights at most
+three by the compactly supported weight bound~\cite[3.3.1]{Del80}. Hence the trace sum is
 bounded by $(4-b)p^{3/2}+bp$. Taking $b=0$ suffices for the centered
 four-edge kernel on multiplicity-one summands.
 
@@ -980,9 +988,7 @@ difference-character family. Besides the character table of
 $\mathrm{GL}_2(\mathbb F_p)$ already used in Proposition~\ref{prop:weighted}, the
 input is Deligne's Kloosterman sheaf: $\mathrm{Kl}_j$ has rank $j$,
 weight $j-1$, unipotent inertia at zero, and a single break $1/j$ at
-infinity (Deligne, SGA $4\frac12$, \emph{Sommes trigonom\'etriques},
-Th.~7.8; see also Katz, \emph{Gauss sums, Kloosterman sums, and
-monodromy groups}, Th.~4.1.1).
+infinity~\cite[Thm.~7.8]{SGA}. See also Katz~\cite[Thm.~4.1.1]{Kat88}.
 
 \paragraph{The cuspidal eigenvalues.}
 Write $U=\ker(N:\mathbb F_{p^2}^{\times}\to\mathbb F_p^\times)$ and let
@@ -1062,7 +1068,7 @@ $j^2$, so their total Swan conductor is at most $j$.
 Grothendieck--Ogg--Shafarevich on $\mathbb G_m$ gives a total
 $\dim H_c^1\le j$. Both sheaves have weight $2(j-1)$, so Weil II
 bounds the displayed moment by $j/\sqrt p$. The Erd\H{o}s--Tur\'an
-inequality truncated at $\lfloor p^{1/4}\rfloor$ gives circle
+inequality~\cite[Chap.~2, Thm.~2.5]{KN74} truncated at $\lfloor p^{1/4}\rfloor$ gives circle
 discrepancy $O(p^{-1/4})$.
 
 Each regular unordered cuspidal parameter receives four $\eta$ values
@@ -1100,6 +1106,12 @@ degree six breaks the square-root barrier remains open.
 \bibitem{Bum97} D.~Bump, \emph{Automorphic Forms and Representations}, Cambridge Univ.\ Press, 1997.
 \bibitem{Del80} P.~Deligne, \emph{La conjecture de Weil.~II}, Publ.\ Math.\ IH\'ES \textbf{52} (1980), 137--252.
 \bibitem{EPS81} R.~J.~Evans, J.~R.~Pulham, and J.~Sheehan, \emph{On the number of complete subgraphs contained in certain graphs}, J.\ Combin.\ Theory Ser.~B \textbf{30} (1981), 364--371.
+\bibitem{FK03} U.~Feige and R.~Krauthgamer, \emph{The probable value of the Lov\'asz--Schrijver relaxations for maximum independent set}, SIAM J. Comput. 32 (2003), 345--370. \href{https://doi.org/10.1137/S009753970240118X}{doi:10.1137/S009753970240118X}.
+\bibitem{HKP15} S.~B.~Hopkins, P.~K.~Kothari and A.~Potechin, \emph{SoS and planted clique: Tight analysis of MPW moments at all degrees and an optimal lower bound at degree four}, 2015. \href{https://arxiv.org/abs/1507.05230}{arXiv:1507.05230}.
+\bibitem{RS16} P.~Raghavendra and T.~Schramm, \emph{Tight lower bounds for planted clique in the degree-4 SOS program}, revised 2016. \href{https://arxiv.org/abs/1507.05136v3}{arXiv:1507.05136v3}.
+\bibitem{Sil09} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009.
+\bibitem{SGA} P.~Deligne, \emph{Sommes trigonom\'etriques}, in SGA~$4\frac12$, Lecture Notes in Mathematics 569, Springer, 1977, 168--232.
+\bibitem{KN74} L.~Kuipers and H.~Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley, 1974.
 \bibitem{Kat88} N.~M.~Katz, \emph{Gauss Sums, Kloosterman Sums, and Monodromy Groups}, Princeton Univ.\ Press, 1988.
 \bibitem{Kat90} N.~M.~Katz, \emph{Exponential Sums and Differential Equations}, Princeton Univ.\ Press, 1990.
 \bibitem{KY23} D.~Kunisky and X.~Yu, \emph{A Degree 4 Sum-Of-Squares Lower Bound for the Clique Number of the Paley Graph}, Proc.\ CCC 2023, LIPIcs \textbf{264}, Art.~30 (\texttt{arXiv:2211.02713v2}).
