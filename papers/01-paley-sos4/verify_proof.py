@@ -1,7 +1,8 @@
 """
-Independent end-to-end verification of the proof in paper/paley_sos4_sqrt_p.tex.
+Verification of the current manuscript and regression checks for its original certificate.
 
-Verifies without circularity (active even under `python -O`):
+The historical section numbers below refer to revision f9d2660.
+Regression checks (active even under `python -O`):
 1. Section 2 (Theorem 1): PG(2,p) split binary quadratic form embedding,
    P^2 = pI + J, 2 A^2 = (p-2)I + J - O_1 + K_unord, full incidence eigenspace
    K_unord M_inc^T (I - J/(p+1)) = M_inc^T (I - J/(p+1)), ||K_unord|| <= p,
@@ -279,7 +280,7 @@ def verify_section_3():
         n_k = np.linalg.norm(K_K22_rem, 2)
         n_3 = np.linalg.norm(K_3e_hat, 2)
         bnd = 4.0 * (p ** 1.5)
-        require(n_m <= bnd and n_k <= bnd and n_3 <= bnd)
+        require(n_m <= 2 * p**1.5 + 2*p and n_k <= bnd and n_3 <= 3 * p**1.5 + p)
 
         # Anti-circularity signed projective-compression check using standard affine lifts
         # with mixed edge orientations: derive rho_proj directly from the literal projective row sum!
@@ -723,9 +724,10 @@ def verify_section_6_large_primes():
         for label, xi, q in [("0", 0, 0.0), ("+", 1, math.sqrt(p)), ("-", g, -math.sqrt(p))]:
             blocks[label] = (tr22(eq_mask, xi), tr22(tri_mask, xi), tr22(c4_mask, xi), tr22(c4_L4, xi), xi, q)
 
-        def min_eigs(dlt):
+        def min_eigs(dlt, coefficients=(C2, C3, C4, C5)):
             s = dlt / math.sqrt(p)
-            y1, y2, y3, y4, y5 = s, C2 * s**2, C3 * s**3, C4 * s**4, C5 * s**5
+            c2, c3, c4, c5 = coefficients
+            y1, y2, y3, y4, y5 = s, c2 * s**2, c3 * s**3, c4 * s**4, c5 * s**5
             out = []
             for label in ["0", "+", "-"]:
                 B_eq, B_tr, B_c4, B_L4, xi, q = blocks[label]
@@ -753,6 +755,16 @@ def verify_section_6_large_primes():
                 out.append(float(np.linalg.eigvalsh(M)[0]))
             return out
 
+        if p == 3001:
+            main_s = 1 / (6 * math.sqrt(p))
+            main_c = 64 - 16 * 96 * compute_rho(p) * main_s
+            for amplitude, weights in [(1 / 6, (2, 8, main_c, 96)),
+                                       (3 / 14, (203 / 100, 83 / 10, 69, 102))]:
+                eigenvalue = min(min_eigs(amplitude, weights))
+                entry = weights[2] + weights[3] * amplitude * min_raw / math.sqrt(p)
+                require(eigenvalue > 0 and entry > 0, "revised certificate failed at p=3001")
+                print(f"  p={p}: delta={amplitude:.8f}, p*min_eig={p*eigenvalue:.8f}, min_y4/s^4={entry:.5f}")
+
         e_nn = min_eigs(delta_nn)
         e_08 = min_eigs(0.08)
         require(min(e_nn) > 0.0 and min(e_08) > 0.0)
@@ -763,8 +775,22 @@ def verify_section_6_large_primes():
 
 
 if __name__ == "__main__":
+    from verify_contraction import main as check_contractions
+    from verify_certificate import verify as check_certificates
+    from verify_uniform import verify as check_uniform
+    from verify_spectral import verify as check_spectrum
+    import runpy
+    from pathlib import Path
+
+    check_contractions()
+    check_certificates()
+    check_uniform()
+    for prime in (5, 13, 17, 29, 97, 401, 1009):
+        check_spectrum(prime)
+    runpy.run_path(str(Path(__file__).with_name("verify_cuspidal.py")), run_name="__main__")
     verify_section_2()
     v_rho = verify_section_3()
     verify_section_4_and_5(v_rho)
     verify_section_6_large_primes()
-    print("\nALL PROOF VERIFICATIONS PASSED 100%!")
+    print("\nAll checks passed.")
+
