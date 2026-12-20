@@ -1,0 +1,138 @@
+==== matching ====
+{'atlas': 1252, 'complete degree tests': 5540, 'tested dimensions': 109061, 'eight vertices': 28, 'pinned graphs': 1080}
+cycle C4 H1, actual vs enlarged 0 1
+PASS
+==== tutte ====
+{'graphs and masks': 144922, 'partial matching side checks': 17636874, 'odd pinned perfect': 4866, 'collision checks': 116146, 'even perfect': 101, 'odd pinned cuts': 1217, 'even cuts': 18}
+PASS
+==== pin_collisions ====
+field 5 pins (1,) {'quotients': 2701, 'to pins': 1626, 'tight losses to pins': 6, 'exact sums': 287}
+field 13 pins (2, 4) {'quotients': 2357, 'to pins': 1967, 'tight losses to pins': 3, 'exact sums': 226}
+PASS
+==== quotients ====
+p 5 pins 0 {'distinct sums': 86, 'quotient steps': 534, 'parity losses': 278, 'partial matching formulas': 21}
+p 13 pins 2 {'parity losses': 108, 'quotient steps': 177, 'distinct sums': 95, 'partial matching formulas': 21}
+PASS
+==== attachments ====
+{'groups': 44583, 'nonzero': 3858, 'terminal with internal': 1436, 'several terminals in same set': 32, 'exception tests': 59912, 'mixed tests': 3048, 'cluster': 6}
+PASS
+==== flow ====
+case 0 sizes [1, 5, 5] matrix coefficients 860 first column 110
+case 1 sizes [1, 13, 39, 26] matrix coefficients 43040 first column 790
+case 2 sizes [1, 6, 15, 20, 15, 6, 1] matrix coefficients 25100 first column 640
+case 3 sizes [1, 7] matrix coefficients 570 first column 80
+graphs 34 H 9 all reconstructed lower block coefficients 189640 first column coefficients 8110
+==== support ====
+pivot sizes 28 frequency-order pairs 17495 nonzero 6695 order cap 5 max local graph size 5
+scalar sizes 15 frequency-order pairs 9015 nonzero 3680 order cap 5 max local graph size 5
+number of labeled graphs solved 1099
+==== sectors ====
+r 1 free labels 2 sector contributions 1620 0 0
+r 1 free labels 3 sector contributions 60120 0 0 -50400
+r 1 free labels 4 sector contributions 90240 0 0 -327520 242840
+r 1 free labels 5 sector contributions 4920 0 0 -62720 133880 -66000
+r 1 collision patterns 579 vanishing checks 319 trace of scaled polynomial 26980 sum of absolute sector values 1040260
+r 2 free labels 2 sector contributions 3888 0 -1296
+r 2 free labels 3 sector contributions 86688 0 -98016 22528
+r 2 free labels 4 sector contributions 119424 0 -450816 540672 -203072
+r 2 collision patterns 284 vanishing checks 122 trace of scaled polynomial 20000 sum of absolute sector values 1526400
+==== cyclic ====
+{4: 4000, 'repeated labels': 15285, 'nonzero excess over 3(missing labels)': 576, 'no spare capacity': 358, 6: 4000, 8: 4000, 12: 4000, 24: 4000}
+PASS
+==== condition ====
+p 13 events 5 branches 10 product identities 85 positive definite matrices 5 max order 40
+p 29 events 5 branches 10 product identities 868 positive definite matrices 5 max order 204
+p 37 events 5 branches 10 product identities 1852 positive definite matrices 5 max order 334
+p 181 events 139 branches 278 product identities 855 positive definite matrices 139 max order 18
+PASS, d=2, H=3 and heterogeneous cutoffs 3 or 4, z=1/1000
+==== obstruction ====
+p even_y f1 f2 f3 f4    f4/p^3    main/p^3   error/p^2.5
+5 2 -1 -5 35 -125 -1.0000000 -0.0080000 -2.2181794
+13 2 -1 -17 91 351 0.1597633 0.0204825 0.5021842
+17 4 -1 -23 -17 3961 0.8062284 -0.0529208 3.5423629
+29 2 -1 -41 139 2871 0.1177170 0.0502276 0.3634418
+37 6 -1 -53 -637 30451 0.6011687 -0.0684066 4.0728678
+41 4 -1 -59 -201 26461 0.3839323 0.0161054 2.3552415
+53 2 -1 -77 51 38091 0.2558555 0.0641805 1.3954151
+61 6 -1 -89 -1301 39591 0.1744243 -0.0138117 1.4701703
+73 8 -1 -107 -3049 91021 0.2339769 -0.0585321 2.4991986
+89 8 -1 -131 -3961 96581 0.1370004 -0.0344838 1.6177781
+97 4 -1 -143 -1377 174161 0.1908252 0.0529872 1.3575466
+101 10 -1 -149 -7101 80851 0.0784732 -0.0776715 1.5692344
+109 10 -1 -161 -7813 335791 0.2592923 -0.0664039 3.4003680
+113 8 -1 -167 -5489 278601 0.1930845 -0.0105759 2.1649399
+137 4 -1 -203 -2857 206381 0.0802616 0.0615513 0.2189994
+149 10 -1 -221 -11693 327451 0.0989891 -0.0275715 1.5448690
+157 6 -1 -233 -5877 161591 0.0417559 0.0436873 -0.0241994
+173 2 -1 -257 -3269 956751 0.1847824 0.0771933 1.4151139
+181 10 -1 -269 -15181 816331 0.1376672 -0.0085071 1.9665747
+193 12 -1 -287 -22209 176801 0.0245931 -0.0399607 0.8968102
+197 14 -1 -293 -29597 272931 0.0356988 -0.0804022 1.6295562
+229 2 -1 -341 -6461 1627731 0.1355427 0.0786723 0.8606053
+233 8 -1 -347 -16009 1317181 0.1041304 0.0367505 1.0285095
+241 4 -1 -359 -9201 820361 0.0586076 0.0707740 -0.1888728
+257 16 -1 -383 -51457 252801 0.0148929 -0.0810812 1.5385816
+269 10 -1 -401 -26533 1973151 0.1013686 0.0209793 1.3184821
+277 14 -1 -413 -45357 1236251 0.0581658 -0.0339742 1.5335141
+281 16 -1 -419 -57401 -100379 -0.0045240 -0.0672899 1.0521472
+293 2 -1 -437 -11389 1796531 0.0714220 0.0796786 -0.1413299
+401 20 -1 -599 -128401 2313401 0.0358771 -0.0818859 2.3582026
+p=577, z=1/80, singleton H=3 and H=4 167183/40960000 -1831279/3276800000
+577 24 -1 -863 -269377 -15205919 -0.0791563 -0.0823259 0.0761365
+769 12 -1 -1151 -162561 34437761 0.0757279 0.0517854 0.6639453
+997 6 -1 -1493 -176957 103390611 0.1043267 0.0769279 0.8651283
+1009 28 -1 -1511 -683761 -25649399 -0.0249691 -0.0459392 0.6661095
+1201 24 -1 -1799 -686001 58709801 0.0338908 0.0033858 1.0571638
+1453 38 -1 -2177 -1731269 -269274609 -0.0877806 -0.0820179 -0.2196629
+1601 40 -1 -2399 -2113601 -252090399 -0.0614303 -0.0829694 0.8618364
+1873 28 -1 -2807 -1539409 18184921 0.0027676 0.0135338 -0.4659438
+2017 44 -1 -3023 -3254497 -534050159 -0.0650825 -0.0764503 0.5105393
+prime computations 39
+PASS
+==== density ====
+p bands low <=4096, high 4096..8192. H=4 only.
+lambda band n negative angle_prediction correct_signs corrected_prediction corrected_signs asymptotic_density
+3/2 low 276 2 0 274 22 254 0.0
+3/2 high 233 0 0 233 0 233 0.0
+3/2 all 509 2 0 507 22 487 0.0
+2 low 276 108 62 222 134 248 0.230053
+2 high 233 94 53 192 97 228 0.230053
+2 all 509 202 115 414 231 476 0.230053
+5/2 low 276 130 115 247 154 238 0.400608
+5/2 high 233 113 95 215 115 227 0.400608
+5/2 all 509 243 210 462 269 465 0.400608
+3 low 276 136 129 245 159 241 0.452669
+3 high 233 121 106 218 122 226 0.452669
+3 all 509 257 235 463 281 467 0.452669
+PASS
+==== inverse ====
+p=577 w=1/100, edge moment 708553/5000000000 normalized variance -269037/390625
+checked 509 lambda 3/2 negative normalized variances 228 upper range 106 also negative for original singleton at same numeric argument 2
+limiting relative density 0.298104
+PASS
+==== ports ====
+slot types 25 multisets at excess 1,2,3 16 144 945
+PASS
+==== count_path ====
+field 5 D 2 cutoff 15 clique number 2
+field 13 D 3 cutoff 23 clique number 3
+field 17 D 3 cutoff 23 clique number 3
+critical finite differences and all Hermite products D=1..8
+PASS
+==== path ====
+exact 13 cutoff 3 z 1/9 w 586/6561 [('negative', 26), ('positive', 53)]
+mode 0 normalized variance 1.1085211 frequency minima [0.022499, -0.020572, -0.079143]
+mode 1 normalized variance 0.7442792 frequency minima [0.113987, 0.157438, 0.138734]
+exact 17 cutoff 7 z 1/11 w 15487904/214358881 [('positive', 86), ('negative', 66)]
+mode 0 normalized variance 0.7112122 frequency minima [0.103558, 0.138765, 0.120415]
+mode 1 normalized variance 0.6392813 frequency minima [0.059937, -0.056604, 0.036862]
+D=3 | H both old-only mean-only neither border skipped
+2 311 0 35 24 0 104
+3 334 0 17 2 0 121
+4 351 0 10 15 0 98
+6 366 0 15 0 0 93
+7 367 6 0 2 0 99
+8 366 6 2 3 0 97
+23 362 5 0 0 0 107
+PASS
+All finite checks passed.
